@@ -1,99 +1,121 @@
-# HealthFlutter - 健康管理应用
+<div align="center">
 
-基于 Flutter 和 Go 开发的跨平台健康管理应用，支持健康活动记录、音乐播放、文件管理等功能。
+<img src="macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png" width="96" height="96" alt="flutter-go-toolbox Logo" />
 
-## 功能特性
+# HealthFlutter (flutter-go-toolbox)
 
-### 核心功能
-- **用户认证**: 注册、登录、JWT Token 认证
-- **健康活动管理**: 记录、查看、删除健康活动，支持统计功能
-- **音乐播放器**: 音乐上传、在线播放、播放列表管理、播放模式切换
-- **歌词功能**: LRC 歌词上传、绑定、实时显示、滚动同步
-- **文件传输**: 文件上传/下载、剪贴板同步
-- **抖音解析**: 抖音视频链接解析和下载
+**A cross-platform personal toolbox built with Flutter & Go — health tracking, LRC music player, file transfer, and WebView utilities.**
 
-### WebView 工具
-- **AriaNg**: Aria2 下载管理界面
-- **FileBrowser**: 文件浏览器（端口 6971）
-- **XUI**: XUI 管理面板
-- **FRPS**: FRP 服务管理
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/flutter-go-toolbox?color=007aff&label=Release)](https://github.com/wangchaozhi/flutter-go-toolbox/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/flutter-go-toolbox?style=flat&color=f59e0b)](https://github.com/wangchaozhi/flutter-go-toolbox/stargazers)
 
-### 桌面功能
-- **系统托盘**: Windows/Linux/macOS 系统托盘支持
-- **窗口管理**: 最小化到托盘、窗口显示/隐藏
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-## 技术架构
+[Download Latest](https://github.com/wangchaozhi/flutter-go-toolbox/releases/latest)
 
-### 前端 (Flutter)
-- **框架**: Flutter 3.10.4+
-- **状态管理**: `ChangeNotifier` 单例 Store（`ActivityStore` / `ThemeService` / `MusicPlayerService`）+ `ListenableBuilder`
-- **数据层**: 类型化 `models/` + 仓库模式（`AuthRepository` / `ActivityRepository` / `DouyinRepository`）
-- **HTTP 层**: 统一 `HttpClient`，集中 token 注入、utf8 解码、401 → 跳登录
-- **路由**: `lib/router/` 集中分发，含动态路由 `/share/:token`
-- **本地存储**: shared_preferences
-- **WebView**: webview_flutter
-- **音频播放**: audioplayers
-- **文件操作**: file_picker, path_provider
+</div>
 
-### 后端 (Go)
-- **语言**: Go 1.21+
-- **数据库**: SQLite (modernc.org/sqlite)
-- **认证**: JWT (github.com/golang-jwt/jwt/v5)
-- **密码加密**: bcrypt (golang.org/x/crypto/bcrypt)
-- **HTTP 服务**: net/http
+---
 
-### 项目结构
-```
+A cross-platform personal health and utility application developed with Flutter and Go, supporting health activity tracking, music playback with synchronized LRC lyrics, file management, and built-in WebView tools.
+
+## Features
+
+### Core Features
+- **User Authentication**: Registration, login, and JWT token authentication
+- **Health Activity Tracking**: Record, view, and delete health activities with statistics
+- **Music Player**: Music upload, online playback, playlist management, and playback mode switching
+- **LRC Lyrics**: LRC lyrics upload, binding, real-time display, and synchronized scrolling
+- **File Transfer**: File upload/download and clipboard synchronization
+- **Douyin Parser**: Parse and download Douyin video links
+
+### WebView Tools
+- **AriaNg**: Aria2 download management interface
+- **FileBrowser**: Web file browser (port 6971)
+- **XUI**: XUI management panel
+- **FRPS**: FRP service management
+
+### Desktop Features
+- **System Tray**: System tray support on Windows, Linux, and macOS
+- **Window Management**: Minimize to tray and toggle window visibility
+
+## Architecture
+
+### Frontend (Flutter)
+- **Framework**: Flutter 3.10.4+
+- **State Management**: `ChangeNotifier` singleton stores (`ActivityStore` / `ThemeService` / `MusicPlayerService`) + `ListenableBuilder`
+- **Data Layer**: Typed `models/` + Repository pattern (`AuthRepository` / `ActivityRepository` / `DouyinRepository`)
+- **HTTP Layer**: Unified `HttpClient` with centralized token injection, UTF-8 decoding, and automatic redirect to login on `401`
+- **Routing**: Centralized routing in `lib/router/`, including dynamic route `/share/:token`
+- **Local Storage**: `shared_preferences`
+- **WebView**: `webview_flutter`
+- **Audio Playback**: `audioplayers`
+- **File Operations**: `file_picker`, `path_provider`
+
+### Backend (Go)
+- **Language**: Go 1.21+
+- **Database**: SQLite (`modernc.org/sqlite`)
+- **Authentication**: JWT (`github.com/golang-jwt/jwt/v5`)
+- **Password Hashing**: bcrypt (`golang.org/x/crypto/bcrypt`)
+- **HTTP Server**: `net/http`
+
+### Project Structure
+
+```text
 healthflutter/
-├── lib/                    # Flutter 前端
-│   ├── config/            # 配置（API 地址等）
-│   ├── models/            # 类型化模型（Activity / ActivityStats / User / DouyinFile / ApiResult）
-│   ├── router/            # 路由集中分发（AppRouter / AppRoutes）
-│   ├── screens/           # 页面
-│   ├── services/          # 仓库与 Store（HttpClient、TokenStorage、各 Repository、ActivityStore）
-│   ├── widgets/           # 组件
-│   │   └── health/        # 健康模块拆分组件（DateTimeBanner / StatsCard / ActivityList / RecordFormSheet）
-│   └── utils/             # 工具类（按平台 io/stub 分发）
-├── backend/               # Go 后端
-│   ├── handlers/          # 请求处理
-│   ├── database/          # 数据库操作
-│   ├── models/            # 数据模型
-│   ├── services/          # 业务服务
-│   └── utils/             # 工具函数
-└── assets/                # 资源文件
+├── lib/                    # Flutter frontend
+│   ├── config/             # Configuration (API endpoints, etc.)
+│   ├── models/             # Typed models (Activity / ActivityStats / User / DouyinFile / ApiResult)
+│   ├── router/             # Centralized router (AppRouter / AppRoutes)
+│   ├── screens/            # Pages / screens
+│   ├── services/           # Repositories & stores (HttpClient, TokenStorage, Repositories, ActivityStore)
+│   ├── widgets/            # Reusable widgets
+│   │   └── health/         # Health module widgets (DateTimeBanner / StatsCard / ActivityList / RecordFormSheet)
+│   └── utils/              # Platform-dispatched utilities (io/stub)
+├── backend/                # Go backend
+│   ├── handlers/           # HTTP request handlers
+│   ├── database/           # Database operations
+│   ├── models/             # Data models
+│   ├── services/           # Business services
+│   └── utils/              # Utility functions
+└── assets/                 # Static assets
 ```
 
-## 快速开始
+## Getting Started
 
-### 启动后端
+### Start the Backend
+
 ```bash
 cd backend
 go mod download
 go run main.go
 ```
-后端默认运行在 `http://localhost:8080`
 
-### 运行前端
+By default, the backend runs at `http://localhost:8080`.
+
+### Run the Frontend
+
 ```bash
 flutter pub get
 flutter run
 ```
 
-### 配置说明
-编辑 `lib/config/api_config.dart` 配置 API 地址：
-- Debug 模式：`http://192.168.31.252:8080/api`
-- Release 模式：`http://107.182.17.20:8080/api`
+### Configuration
 
-## 构建发布
+Edit `lib/config/api_config.dart` to configure the API base URL:
+- Debug mode: `http://192.168.31.252:8080/api`
+- Release mode: `http://107.182.17.20:8080/api`
 
-项目使用 GitHub Actions 自动构建多平台发布包：
-- Android: APK
-- iOS: IPA
-- Windows: EXE
-- macOS: DMG
-- Linux: AppImage
-- Web: 静态文件
+## Build & Release
 
-## 许可证
+GitHub Actions automatically builds multi-platform release packages:
+- **Android**: APK
+- **iOS**: IPA
+- **Windows**: EXE
+- **macOS**: DMG
+- **Linux**: AppImage
+- **Web**: Static bundle
+
+## License
 
 MIT License
