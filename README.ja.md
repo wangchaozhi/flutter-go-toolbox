@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png" width="96" height="96" alt="flutter-go-toolbox Logo" />
+<img src="docs/cover.png" alt="flutter-go-toolbox cover" width="800" />
 
 # HealthFlutter (flutter-go-toolbox)
 
